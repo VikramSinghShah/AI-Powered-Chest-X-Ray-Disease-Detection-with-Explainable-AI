@@ -1,0 +1,25 @@
+
+# X-ray datasets - keep locally, exclude from GitHub
+/dataset/
+/dataset_split/
+/datasets/
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated model files
+*.h5
+*.hdf5
+*.keras
+*.pkl
+*.joblib
+*.pth
+*.pt
+*.onnx
