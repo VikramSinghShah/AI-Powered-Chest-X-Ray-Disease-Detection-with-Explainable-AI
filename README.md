@@ -285,8 +285,8 @@ Chest-XRay-Disease-Detection/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/VikramSinghShah/chest-xray-disease-detection.git
-cd chest-xray-disease-detection
+git clone https://github.com/VikramSinghShah/AI-Powered-Chest-X-Ray-Disease-Detection-with-Explainable-AI.git
+cd AI-Powered-Chest-X-Ray-Disease-Detection-with-Explainable-AI
 ```
 
 **2. Create a virtual environment**

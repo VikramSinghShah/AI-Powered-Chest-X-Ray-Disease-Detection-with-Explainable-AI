@@ -24,6 +24,27 @@ st.set_page_config(
 
 
 # =====================================================
+# HELPER: METRIC CARD (always readable, centered)
+# =====================================================
+
+def metric_card(label, value, icon="", variant="main", sublabel=""):
+    """
+    Returns HTML for a metric card with a visible label, value and an
+    optional sub-label (used to show the predicted class name).
+    Built as a single line so Streamlit does not treat it as a code block.
+    """
+    icon_html = f"{icon} " if icon else ""
+    sub_html = f'<div class="metric-card-sub">{sublabel}</div>' if sublabel else ""
+    return (
+        f'<div class="metric-card {variant}">'
+        f'<div class="metric-card-label">{icon_html}{label}</div>'
+        f'<div class="metric-card-value">{value}</div>'
+        f'{sub_html}'
+        f'</div>'
+    )
+
+
+# =====================================================
 # CUSTOM CSS
 # =====================================================
 
@@ -43,6 +64,16 @@ st.markdown(
         padding-bottom: 2.5rem;
         padding-left: 2.2rem;
         padding-right: 2.2rem;
+    }
+
+    /* Top header bar: match the page so the Deploy / menu text is visible */
+    header[data-testid="stHeader"] {
+        background: #f4f7fb !important;
+    }
+
+    header[data-testid="stHeader"] *,
+    [data-testid="stToolbar"] * {
+        color: #24364b !important;
     }
 
     /* Sidebar: force dark, readable text on the light-blue background */
@@ -76,15 +107,6 @@ st.markdown(
     section[data-testid="stSidebar"] h3 {
         color: #102b4e !important;
         font-weight: 750 !important;
-    }
-
-    /* Sidebar metric cards and their labels/values */
-    section[data-testid="stSidebar"] div[data-testid="stMetric"] {
-        background: #ffffff !important;
-        border: 1px solid #d4e1ee !important;
-        border-radius: 12px !important;
-        padding: 0.7rem 0.85rem !important;
-        min-height: auto !important;
     }
 
     /* Typography */
@@ -135,47 +157,68 @@ st.markdown(
         font-size: 1.05rem !important;
     }
 
-    /* Metric cards */
-    div[data-testid="stMetric"] {
+    /* Custom metric cards (label + value, centered, always visible) */
+    .metric-card {
         background: #ffffff;
         border: 1px solid #dce7f2;
         border-radius: 14px;
         padding: 1rem 1.1rem;
         box-shadow: 0 3px 12px rgba(15, 40, 70, 0.06);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         min-height: 112px;
     }
 
-    /* Metric labels: Streamlit renders label text in nested elements,
-       so apply the color to the wrapper and every child as well. */
-    div[data-testid="stMetricLabel"],
-    div[data-testid="stMetricLabel"] *,
-    div[data-testid="stMetricLabel"] p,
-    div[data-testid="stMetricLabel"] label,
-    div[data-testid="stMetricLabel"] span {
-        color: #40536b !important;
-        -webkit-text-fill-color: #40536b !important;
-        font-size: 0.98rem !important;
-        font-weight: 700 !important;
-        opacity: 1 !important;
+    .metric-card-label {
+        color: #40536b;
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.35rem;
+        text-align: center;
+        width: 100%;
     }
 
-    div[data-testid="stMetricValue"],
-    div[data-testid="stMetricValue"] * {
-        color: #142d4e !important;
-        -webkit-text-fill-color: #142d4e !important;
-        font-size: 1.8rem !important;
-        font-weight: 750 !important;
-        opacity: 1 !important;
+    .metric-card-value {
+        color: #142d4e;
+        font-size: 1.85rem;
+        font-weight: 750;
+        line-height: 1.2;
+        text-align: center;
+        width: 100%;
     }
 
-    /* Ensure metric labels remain readable inside the sidebar too. */
-    section[data-testid="stSidebar"] div[data-testid="stMetricLabel"],
-    section[data-testid="stSidebar"] div[data-testid="stMetricLabel"] *,
-    section[data-testid="stSidebar"] div[data-testid="stMetricValue"],
-    section[data-testid="stSidebar"] div[data-testid="stMetricValue"] * {
-        color: #24364b !important;
-        -webkit-text-fill-color: #24364b !important;
-        opacity: 1 !important;
+    /* Class name shown under the percentage (e.g. COVID, Lung_Opacity) */
+    .metric-card-sub {
+        color: #176b87;
+        font-size: 1rem;
+        font-weight: 700;
+        margin-top: 0.3rem;
+        text-align: center;
+        width: 100%;
+    }
+
+    /* Sidebar variant: slightly smaller, with spacing between cards */
+    .metric-card.sidebar {
+        min-height: auto;
+        padding: 0.75rem 0.85rem;
+        margin-bottom: 0.75rem;
+        border-radius: 12px;
+        border: 1px solid #d4e1ee;
+        box-shadow: none;
+    }
+
+    .metric-card.sidebar .metric-card-label {
+        color: #24364b;
+        font-size: 0.95rem;
+        margin-bottom: 0.15rem;
+    }
+
+    .metric-card.sidebar .metric-card-value {
+        color: #102b4e;
+        font-size: 1.45rem;
     }
 
     /* Alerts and containers */
@@ -184,11 +227,66 @@ st.markdown(
         font-size: 0.98rem;
     }
 
+    /* ---------- File uploader: light, visible and clearly clickable ---------- */
     div[data-testid="stFileUploader"] {
         background: #ffffff;
-        border: 1px dashed #9bb5ce;
+        border: 2px dashed #5b9bd5;
         border-radius: 14px;
-        padding: 0.8rem;
+        padding: 0.9rem;
+    }
+
+    div[data-testid="stFileUploader"] label,
+    div[data-testid="stFileUploader"] label *,
+    div[data-testid="stWidgetLabel"] *,
+    div[data-testid="stFileUploader"] small {
+        color: #17365d !important;
+        font-weight: 650 !important;
+        opacity: 1 !important;
+    }
+
+    [data-testid="stFileUploaderDropzone"] {
+        background: #eaf3fc !important;
+        border: 2px dashed #3d7ab8 !important;
+        border-radius: 12px !important;
+        padding: 1.2rem 1rem !important;
+    }
+
+    [data-testid="stFileUploaderDropzone"] *,
+    [data-testid="stFileUploaderDropzoneInstructions"] * {
+        color: #24364b !important;
+        -webkit-text-fill-color: #24364b !important;
+        opacity: 1 !important;
+    }
+
+    [data-testid="stFileUploaderDropzone"] svg {
+        color: #3d7ab8 !important;
+        fill: #3d7ab8 !important;
+    }
+
+    [data-testid="stFileUploaderDropzone"] button,
+    [data-testid="stFileUploaderDropzone"] button * {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+
+    [data-testid="stFileUploaderDropzone"] button {
+        background: #176b87 !important;
+        border: none !important;
+        border-radius: 9px !important;
+        font-weight: 650 !important;
+        padding: 0.5rem 1.1rem !important;
+    }
+
+    [data-testid="stFileUploaderDropzone"] button:hover {
+        background: #102b4e !important;
+    }
+
+    /* Name / size of the file after it is uploaded */
+    [data-testid="stFileUploaderFile"],
+    [data-testid="stFileUploaderFile"] * {
+        color: #24364b !important;
+        -webkit-text-fill-color: #24364b !important;
+        opacity: 1 !important;
     }
 
     /* Buttons */
@@ -254,11 +352,12 @@ with st.sidebar:
     st.divider()
     st.markdown("### Model Performance")
 
-    st.metric("Accuracy", "92.00%")
-    st.metric("Precision", "92.00%")
-    st.metric("Recall", "92.00%")
-    st.metric("F1 Score", "92.00%")
-    st.metric("AUC", "98.80%")
+    # Center-aligned metric cards
+    st.markdown(metric_card("Accuracy", "92.00%", variant="sidebar"), unsafe_allow_html=True)
+    st.markdown(metric_card("Precision", "92.00%", variant="sidebar"), unsafe_allow_html=True)
+    st.markdown(metric_card("Recall", "92.00%", variant="sidebar"), unsafe_allow_html=True)
+    st.markdown(metric_card("F1 Score", "92.00%", variant="sidebar"), unsafe_allow_html=True)
+    st.markdown(metric_card("AUC", "98.80%", variant="sidebar"), unsafe_allow_html=True)
 
     st.caption("Performance values should reflect your final held-out test evaluation.")
 
@@ -286,10 +385,10 @@ st.markdown("### Model Performance Overview")
 
 k1, k2, k3, k4 = st.columns(4)
 
-k1.metric("🎯 Accuracy", "92.00%")
-k2.metric("📈 Precision", "92.00%")
-k3.metric("🔍 Recall", "92.00%")
-k4.metric("🏆 AUC", "98.80%")
+k1.markdown(metric_card("Accuracy", "92.00%", icon="🎯"), unsafe_allow_html=True)
+k2.markdown(metric_card("Precision", "92.00%", icon="📈"), unsafe_allow_html=True)
+k3.markdown(metric_card("Recall", "92.00%", icon="🔍"), unsafe_allow_html=True)
+k4.markdown(metric_card("AUC", "98.80%", icon="🏆"), unsafe_allow_html=True)
 
 
 # =====================================================
@@ -366,9 +465,27 @@ if uploaded_file is not None:
         else:
             st.error(f"⚠️ **Model prediction: {actual_prediction}**")
 
+        # Names of the two best predicted classes
+        best_name = top3_predictions[0][0]
+        second_name = top3_predictions[1][0]
+
         c1, c2 = st.columns(2)
-        c1.metric("Model Confidence", f"{confidence:.2%}")
-        c2.metric("Prediction Gap", f"{difference:.2%}")
+        c1.markdown(
+            metric_card(
+                "Model Confidence",
+                f"{confidence:.2%}",
+                sublabel=f"🏷️ {best_name}"
+            ),
+            unsafe_allow_html=True
+        )
+        c2.markdown(
+            metric_card(
+                "Prediction Gap",
+                f"{difference:.2%}",
+                sublabel=f"{best_name} vs {second_name}"
+            ),
+            unsafe_allow_html=True
+        )
 
         st.markdown("**Confidence score**")
         st.progress(max(0.0, min(float(confidence), 1.0)))
@@ -402,34 +519,76 @@ if uploaded_file is not None:
         columns=["Disease", "Probability"]
     )
 
+    # Colours used for all chart text so everything stays readable
+    CHART_TEXT = "#20334d"
+    CHART_TITLE = "#17365d"
+    CHART_GRID = "#dfe7f0"
+    CHART_AXIS_LINE = "#8fa5bc"
+
     fig = px.bar(
         top3_df,
         x="Disease",
         y="Probability",
         color="Probability",
-        color_continuous_scale="Blues",
-        text_auto=".2%",
-        title="Predicted Probability by Class"
+        # Starts at a visible medium blue so low-probability bars are not washed out
+        color_continuous_scale=["#7fb3d9", "#1f6fae", "#0b2a57"],
+        text_auto=".2%"
     )
 
     fig.update_traces(
         textposition="outside",
-        cliponaxis=False
+        cliponaxis=False,
+        textfont=dict(size=15, color=CHART_TEXT)
     )
 
     fig.update_layout(
         template="plotly_white",
-        height=390,
-        margin=dict(l=25, r=25, t=65, b=45),
+        height=420,
+        margin=dict(l=25, r=25, t=70, b=55),
         paper_bgcolor="white",
         plot_bgcolor="white",
-        font=dict(size=14, color="#20334d"),
-        xaxis_title="Disease class",
-        yaxis_title="Predicted probability",
-        yaxis=dict(tickformat=".0%", rangemode="tozero")
+        font=dict(size=14, color=CHART_TEXT),
+        title=dict(
+            text="Predicted Probability by Class",
+            font=dict(size=20, color=CHART_TITLE)
+        ),
+        xaxis=dict(
+            title=dict(
+                text="Disease class",
+                font=dict(size=15, color=CHART_TITLE)
+            ),
+            tickfont=dict(size=14, color=CHART_TEXT),
+            showline=True,
+            linecolor=CHART_AXIS_LINE,
+            showgrid=False
+        ),
+        yaxis=dict(
+            title=dict(
+                text="Predicted probability",
+                font=dict(size=15, color=CHART_TITLE)
+            ),
+            tickfont=dict(size=14, color=CHART_TEXT),
+            tickformat=".0%",
+            rangemode="tozero",
+            showline=True,
+            linecolor=CHART_AXIS_LINE,
+            showgrid=True,
+            gridcolor=CHART_GRID,
+            zeroline=True,
+            zerolinecolor=CHART_AXIS_LINE
+        ),
+        coloraxis_colorbar=dict(
+            title=dict(
+                text="Probability",
+                font=dict(size=13, color=CHART_TITLE)
+            ),
+            tickfont=dict(size=12, color=CHART_TEXT),
+            tickformat=".0%"
+        )
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    # theme=None stops Streamlit from overriding the chart colours
+    st.plotly_chart(fig, use_container_width=True, theme=None)
 
     # =================================================
     # AI INTERPRETATION
