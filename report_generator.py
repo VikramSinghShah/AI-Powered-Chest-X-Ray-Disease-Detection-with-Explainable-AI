@@ -379,10 +379,10 @@ def generate_report(
 
     metrics_data = [
         ["Metric", "Value"],
-        ["Accuracy", "92.00%"],
-        ["Precision", "92.00%"],
-        ["Recall", "92.00%"],
-        ["F1 Score", "92.00%"],
+        ["Accuracy", "92.22%"],
+        ["Precision", "92.28%"],
+        ["Recall", "92.22%"],
+        ["F1 Score", "92.23%"],
         ["AUC", "98.80%"]
     ]
 

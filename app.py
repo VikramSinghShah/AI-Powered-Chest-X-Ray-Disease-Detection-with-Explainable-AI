@@ -353,10 +353,10 @@ with st.sidebar:
     st.markdown("### Model Performance")
 
     # Center-aligned metric cards
-    st.markdown(metric_card("Accuracy", "92.00%", variant="sidebar"), unsafe_allow_html=True)
-    st.markdown(metric_card("Precision", "92.00%", variant="sidebar"), unsafe_allow_html=True)
-    st.markdown(metric_card("Recall", "92.00%", variant="sidebar"), unsafe_allow_html=True)
-    st.markdown(metric_card("F1 Score", "92.00%", variant="sidebar"), unsafe_allow_html=True)
+    st.markdown(metric_card("Accuracy", "92.22%", variant="sidebar"), unsafe_allow_html=True)
+    st.markdown(metric_card("Precision", "92.28%", variant="sidebar"), unsafe_allow_html=True)
+    st.markdown(metric_card("Recall", "92.22%", variant="sidebar"), unsafe_allow_html=True)
+    st.markdown(metric_card("F1 Score", "92.23%", variant="sidebar"), unsafe_allow_html=True)
     st.markdown(metric_card("AUC", "98.80%", variant="sidebar"), unsafe_allow_html=True)
 
     st.caption("Performance values should reflect your final held-out test evaluation.")
@@ -385,9 +385,9 @@ st.markdown("### Model Performance Overview")
 
 k1, k2, k3, k4 = st.columns(4)
 
-k1.markdown(metric_card("Accuracy", "92.00%", icon="🎯"), unsafe_allow_html=True)
-k2.markdown(metric_card("Precision", "92.00%", icon="📈"), unsafe_allow_html=True)
-k3.markdown(metric_card("Recall", "92.00%", icon="🔍"), unsafe_allow_html=True)
+k1.markdown(metric_card("Accuracy", "92.22%", icon="🎯"), unsafe_allow_html=True)
+k2.markdown(metric_card("Precision", "92.28%", icon="📈"), unsafe_allow_html=True)
+k3.markdown(metric_card("Recall", "92.22%", icon="🔍"), unsafe_allow_html=True)
 k4.markdown(metric_card("AUC", "98.80%", icon="🏆"), unsafe_allow_html=True)
 
 

@@ -155,3 +155,19 @@ cm = confusion_matrix(
 
 print("\nConfusion Matrix")
 print(cm)
+
+
+# Confussion  Martix Visualization Saved.
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+plt.figure(figsize=(7, 6))
+sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
+            xticklabels=CLASS_NAMES, yticklabels=CLASS_NAMES)
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Confusion Matrix")
+plt.tight_layout()
+plt.savefig("reports/confusion_matrix.png", dpi=200)
+plt.close()
